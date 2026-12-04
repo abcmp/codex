@@ -132,7 +132,6 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
-            android:paddingBottom="@dimen/padding_bottom"
             android:animateLayoutChanges="true">
 
             <com.airbnb.epoxy.EpoxyRecyclerView
@@ -246,64 +245,5 @@
         app:navigationIcon="@drawable/ic_round_menu_24"
         app:navigationIconTint="?attr/notoPrimaryColor" />
 
-    <com.google.android.material.bottomappbar.BottomAppBar
-        android:id="@+id/bab_toolbar"
-        android:layout_gravity="bottom"
-        android:layout_height="wrap_content"
-        android:layout_width="match_parent"
-        android:paddingEnd="0dp"
-        android:paddingStart="0dp"
-        app:addElevationShadow="true"
-        app:backgroundTint="?attr/notoBackgroundColor"
-        app:contentInsetEnd="0dp"
-        app:contentInsetEndWithActions="0dp"
-        app:contentInsetLeft="0dp"
-        app:contentInsetRight="0dp"
-        app:contentInsetStart="0dp"
-        app:contentInsetStartWithNavigation="0dp"
-        app:elevation="@dimen/elevation_large"
-        app:hideOnScroll="false"
-        tools:visibility="gone">
-
-        <LinearLayout
-            android:gravity="center"
-            android:layout_height="80dp"
-            android:layout_width="match_parent">
-
-            <ImageButton
-                android:id="@+id/ib_undo_history"
-                style="@style/ClickableView"
-                android:contentDescription="@string/undo_history"
-                android:layout_height="match_parent"
-                android:layout_width="wrap_content"
-                android:src="@drawable/ic_round_undo_history_24" />
-
-            <ImageButton
-                android:id="@+id/ib_undo"
-                style="@style/ClickableView"
-                android:contentDescription="@string/undo"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_width="match_parent"
-                android:src="@drawable/ic_round_undo_24" />
-
-            <ImageButton
-                android:id="@+id/ib_redo"
-                style="@style/ClickableView"
-                android:contentDescription="@string/redo"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_width="match_parent"
-                android:src="@drawable/ic_round_redo_24" />
-
-            <ImageButton
-                android:id="@+id/ib_redo_history"
-                style="@style/ClickableView"
-                android:contentDescription="@string/redo_history"
-                android:layout_height="match_parent"
-                android:layout_width="wrap_content"
-                android:src="@drawable/ic_round_redo_history_24" />
-        </LinearLayout>
-    </com.google.android.material.bottomappbar.BottomAppBar>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

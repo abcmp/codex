@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App -->
-    <string name="app_name">Noto 笔记</string>
+    <string name="app_name">Codex</string>
     <!-- Button text for sorting/ordering/filtering notes options. -->
     <string name="apply">应用</string>
     <string name="okay">确定</string>

@@ -306,24 +306,9 @@ class NoteFragment : Fragment() {
             if (isKeyboardVisible) {
                 bab.performHide(true)
                 bab.isVisible = false
-                if (isFindInNoteEnabled) {
-                    if (isFindInNoteFocused) {
-                        llFindInNote.isVisible = true
-                        babToolbar.performHide(true)
-                        babToolbar.isVisible = false
-                    } else {
-                        llFindInNote.isVisible = false
-                        babToolbar.performShow(true)
-                        babToolbar.isVisible = true
-                    }
-                } else {
-                    babToolbar.performShow(true)
-                    babToolbar.isVisible = true
-                }
+                llFindInNote.isVisible = isFindInNoteEnabled && isFindInNoteFocused
             } else {
                 llFindInNote.isVisible = isFindInNoteEnabled
-                babToolbar.performHide(true)
-                babToolbar.isVisible = false
                 bab.performShow(true)
                 bab.isVisible = true
             }
@@ -709,18 +694,6 @@ class NoteFragment : Fragment() {
                 )
             }
         }
-
-        etNoteTitle.setOnSwipeGestureListener(
-            onSwipeLeft = { viewModel.undoTitle() },
-            onSwipeRight = { viewModel.redoTitle() },
-            threshold = 0F,
-        )
-
-        etNoteBody.setOnSwipeGestureListener(
-            onSwipeLeft = { viewModel.undoBody() },
-            onSwipeRight = { viewModel.redoBody() },
-            threshold = 0F,
-        )
 
         val nsvClickListener = object : GestureDetector.SimpleOnGestureListener() {
             override fun onSingleTapUp(e: MotionEvent): Boolean {

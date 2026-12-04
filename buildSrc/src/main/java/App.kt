@@ -1,7 +1,7 @@
 object App {
     const val VersionName = "2.3.2"
     const val VersionCode = 61
-    const val ID = "com.noto"
+    const val ID = "android.codex"
     const val Namespace = "com.noto.app"
     const val MinSDK = 21
     const val CompileSDK = 34
