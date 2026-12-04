@@ -267,32 +267,6 @@ class NoteFragment : Fragment() {
             .onEach { body -> viewModel.emitNewBodyOnly(body) }
             .launchIn(lifecycleScope)
 
-        combine(
-            viewModel.titleHistory,
-            etNoteTitle.textAsFlow(emitInitialText = true)
-                .filterNotNull()
-                .map { it.toString() },
-            etNoteTitle.isFocusedAsFlow(),
-        ) { _, title, isFocused -> isFocused to title }
-            .debounce(DebounceTimeoutMillis)
-            .onEach { (isFocused, title) ->
-                if (isFocused) handleUndoRedo(viewModel.titleHistory.replayCache, title)
-            }
-            .launchIn(lifecycleScope)
-
-        combine(
-            viewModel.bodyHistory,
-            etNoteBody.textAsFlow(emitInitialText = true)
-                .filterNotNull()
-                .map { it.toString() },
-            etNoteBody.isFocusedAsFlow(noteBodyOnFocusCompositeListener),
-        ) { _, body, isFocused -> isFocused to body }
-            .debounce(DebounceTimeoutMillis)
-            .onEach { (isFocused, body) ->
-                if (isFocused) handleUndoRedo(viewModel.bodyHistory.replayCache, body)
-            }
-            .launchIn(lifecycleScope)
-
         nsv.scrollPositionAsFlow()
             .debounce(DebounceTimeoutMillis)
             .onEach { viewModel.updateNoteScrollingPosition(nsv.scrollY) }
