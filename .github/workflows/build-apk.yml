@@ -20,6 +20,9 @@ jobs:
           distribution: 'temurin'
           cache: 'gradle'
 
+      - name: Normalize CRLF line endings in XML files
+        run: find app/src -name "*.xml" -exec sed -i 's/\r$//' {} +
+
       - name: Decode release keystore and create local.properties
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -30,7 +33,7 @@ jobs:
           mkdir -p app/signing
           echo "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > app/signing/release.jks
           cat <<PROPS > local.properties
-          store.file=app/signing/release.jks
+          store.file=signing/release.jks
           store.password=$KEYSTORE_PASSWORD
           key.alias=$KEY_ALIAS
           key.password=$KEY_PASSWORD
